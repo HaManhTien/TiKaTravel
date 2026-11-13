@@ -1,0 +1,25 @@
+<?php
+session_start();
+require_once __DIR__.'/../app/config/config.php';
+require_once __DIR__.'/../app/core/Database.php';
+require_once __DIR__.'/../app/core/Controller.php';
+require_once __DIR__.'/../app/core/Router.php';
+require_once __DIR__.'/../app/helpers/functions.php';
+verify_csrf();
+$router=new Router();
+$router->get('/',[HomeController::class,'index']);
+$router->get('/tours',[TourController::class,'index']);
+$router->get('/tour',[TourController::class,'detail']);
+$router->get('/auth/login',[AuthController::class,'login']);
+$router->post('/auth/login',[AuthController::class,'login']);
+$router->get('/auth/register',[AuthController::class,'register']);
+$router->post('/auth/register',[AuthController::class,'register']);
+$router->get('/auth/logout',[AuthController::class,'logout']);
+$router->post('/bookings/create',[BookingController::class,'create']);
+$router->get('/bookings',[BookingController::class,'history']);
+$router->post('/reviews/create',[ReviewController::class,'create']);
+$router->get('/admin',[AdminController::class,'index']);
+$router->get('/admin/tours',[AdminController::class,'tours']);
+$router->post('/admin/tours/save',[AdminController::class,'saveTour']);
+$router->get('/admin/demand',[AdminController::class,'demand']);
+$router->dispatch($_SERVER['REQUEST_METHOD'],$_SERVER['REQUEST_URI']);
