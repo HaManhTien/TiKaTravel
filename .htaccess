@@ -1,0 +1,20 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập trực tiếp các thư mục mã nguồn và dữ liệu nội bộ
+    RewriteRule ^(app|database|ai_service)(/|$) - [F,L]
+
+    # Chuyển hướng URL cũ có /public sang URL gọn không có /public
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/TiKaTravel/public(?:/([^\s?]*))?\s [NC]
+    RewriteRule ^ /TiKaTravel/%1 [R=302,L]
+
+    # Vào thư mục gốc /TiKaTravel/ sẽ chạy thẳng public/index.php
+    RewriteRule ^$ public/index.php [L]
+
+    # Chuyển toàn bộ request khác (route và assets) vào thư mục public/
+    RewriteCond %{REQUEST_URI} !^/TiKaTravel/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

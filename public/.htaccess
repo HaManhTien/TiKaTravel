@@ -1,0 +1,14 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nếu truy cập trực tiếp URL cũ có /public thì chuyển gọn sang /TiKaTravel/
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/TiKaTravel/public(?:/([^\s?]*))?\s [NC]
+    RewriteRule ^ /TiKaTravel/%1 [R=302,L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
