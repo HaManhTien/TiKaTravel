@@ -1,4 +1,3 @@
-
 <?php
 
 class Database
@@ -8,7 +7,6 @@ class Database
     public static function connect(): PDO
     {
         if (self::$connection === null) {
-
             $dsn = 'mysql:host=' . DB_HOST
                  . ';port=' . DB_PORT
                  . ';dbname=' . DB_NAME
